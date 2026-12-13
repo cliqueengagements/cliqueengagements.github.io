@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sam: AI Agent and Full-Stack Developer</title>
+<meta name="description" content="Founder and technical lead of SmartX, founder and program lead of Let Africa Build. I build AI agents and the software around them.">
+<meta name="color-scheme" content="dark">
+<style>
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/barlow-condensed-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-condensed-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/barlow-condensed-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-400-700-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/ibm-plex-sans-400-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}
+h1,h2,h3,h4,p,ul,figure{margin:0}ul{list-style:none;padding:0}img{max-width:100%}
+.page{width:100%;min-height:100%;overflow-x:hidden;overflow-x:clip}
+[id]{scroll-margin-top:84px}
+
+.wrap{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,5vw,56px)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px}
+.mono{width:36px;height:36px;display:grid;place-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none}
+.hero{padding-block:clamp(48px,8vw,110px)}
+.hero-grid{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,64px);align-items:flex-end}
+.hero-copy{flex:999 1 520px;min-width:0}
+.kick{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+h1{margin-bottom:28px;overflow-wrap:break-word}
+.profile{flex:1 1 300px;max-width:440px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.who{display:flex;align-items:center;gap:14px}.who div{display:flex;flex-direction:column}
+.avatar{width:56px;height:56px;display:grid;place-items:center;flex:none}
+.now{display:flex;flex-direction:column}.now>div{display:flex;flex-direction:column;padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;padding:5px 11px}
+.status{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:32px 40px;padding-block:clamp(40px,6vw,72px)}
+.stat{display:flex;flex-direction:column;gap:10px}
+.sec{padding-block:clamp(64px,9vw,120px)}
+.sec h2{margin-bottom:clamp(28px,4vw,48px);overflow-wrap:break-word}
+.about h2{margin-bottom:8px}
+.about-grid{display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,72px);align-items:flex-start}
+.prose{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.services{flex:1 1 320px;min-width:0}
+.services small{display:block;margin-bottom:10px}
+.services li{display:flex;flex-direction:column;padding:13px 0}
+.timeline{display:flex;flex-direction:column;gap:28px}
+.role{display:flex;flex-wrap:wrap;gap:14px 32px}
+.when{flex:1 1 180px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.rbody{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.org{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.wins li{padding:10px 0 10px 26px;position:relative}
+.wins li::before{content:"";position:absolute;left:2px;top:21px}
+.rbody.earlier{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.ecard{display:flex;flex-direction:column;gap:6px;min-width:0}.ecard em{font-style:normal}
+.work .sub{margin-top:-16px;margin-bottom:clamp(32px,5vw,56px)}
+.cases{display:flex;flex-direction:column;gap:32px}
+.case{display:flex;flex-direction:column;gap:22px;min-width:0}
+.label{display:flex;align-items:center;gap:12px}
+.split{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start}
+.col{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.fig.main{flex:1.2 1 420px;min-width:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.shot{overflow:hidden}.shot img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.shot img.contain{object-fit:contain}
+figcaption{margin-top:12px}
+.facts li{display:flex;flex-direction:column;gap:4px;padding:14px 0}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:12px}
+.phase{display:flex;flex-direction:column;gap:8px;padding:18px 16px;min-width:0}
+.skill{align-self:flex-start;display:inline-flex;padding:4px 9px}
+.agent{flex:1 1 400px;min-width:0;overflow:hidden}
+.agent-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:22px}
+.agent-mark{width:48px;height:48px;display:grid;place-items:center;flex:none}
+.nm{flex:1 1 160px;display:flex;flex-direction:column}
+.badges{display:flex;gap:6px}.badges em{font-style:normal;padding:6px 10px}
+.agent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.cell{display:flex;flex-direction:column;gap:2px;padding:18px 22px}
+.agent-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:18px 22px 22px}
+.dchip{display:inline-flex;padding:5px 11px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.promise{padding:26px}
+.foot .wrap{display:flex;flex-direction:column;gap:20px;padding-block:clamp(56px,8vw,110px)}
+.foot p{overflow-wrap:break-word}
+
+:root{--bg:#1a1230;--grid:rgba(201,166,255,.13);--gridf:rgba(201,166,255,.05);--card:rgba(34,24,60,.94);--line:rgba(201,166,255,.75);--dash:rgba(201,166,255,.32);--text:#f7f3fc;--body:#e2d9f2;--muted:#bfb3d8;--acc:#C9A6FF;--accink:#14101F;--tick:#7fe0b5;--dark:#110b21;--darktext:#f7f3fc;--darkmuted:#bfb3d8;--darkacc:#7fe0b5;--lab:#7fe0b5;--labink:#0b2a1f;--labtick:#C9A6FF;--demo:#C9A6FF;--demoink:#14101F}
+body{background:var(--bg);color:var(--text);font:16.5px/1.65 "IBM Plex Sans",sans-serif}
+a{color:var(--text)}a:hover{color:var(--acc)}
+.page{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--gridf) 1px,transparent 1px),linear-gradient(90deg,var(--gridf) 1px,transparent 1px);background-size:160px 160px,160px 160px,32px 32px,32px 32px}
+
+.top{border-bottom:1.5px solid var(--line);background:var(--bg)}
+.mono{border:1.5px solid var(--text);font:700 22px/1 "Barlow Condensed",sans-serif}
+.bname{font:700 26px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.nav a{font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em;border:1px dashed transparent;color:var(--text)}
+.nav a:hover{border-color:var(--acc);color:var(--acc)}
+.kick{font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
+.kick span{color:var(--muted)}
+h1,h2,h3,h4{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(40px,5.4vw,78px);line-height:.98;max-width:13em}
+h1 .hl{color:var(--acc)}
+.hero-grid{align-items:center}
+.lede{font-size:18px;color:var(--body);max-width:600px}.lede strong{color:var(--text)}
+.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock{position:relative;background:var(--card);border:1.5px solid var(--line)}
+.card::before,.services::before,.rbody:not(.earlier)::before,.ecard::before,.case::before,.promise::before,.tblock::before{content:"";position:absolute;left:-6px;top:-6px;width:16px;height:16px;border-left:3px solid var(--tick);border-top:3px solid var(--tick)}
+.card::after,.services::after,.rbody:not(.earlier)::after,.ecard::after,.case::after,.promise::after,.tblock::after{content:"";position:absolute;right:-6px;bottom:-6px;width:16px;height:16px;border-right:3px solid var(--tick);border-bottom:3px solid var(--tick)}
+.profile{padding:26px;border-style:dashed}
+.avatar{border:2px dashed var(--acc);border-radius:50%;color:var(--acc);font:700 28px/1 "Barlow Condensed",sans-serif}
+.who b{font:700 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.who span,.now span{color:var(--muted);font-size:14.5px}
+.now small{font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin-bottom:6px}
+.now>div{border-top:1px dashed var(--dash)}.now b{font-weight:600}
+.chip{border:1px solid var(--muted);font:500 12.5px/1.2 "IBM Plex Mono",monospace}
+.status{border-top:1px dashed var(--acc);color:var(--acc);font:500 13.5px/1.3 "IBM Plex Mono",monospace;padding:14px 0 0}
+.band{border-block:1.5px solid var(--line);background:var(--dark);color:var(--darktext)}
+.stat{border-left:1.5px dashed var(--darktext);padding-left:18px}
+.stat b{font:700 clamp(56px,6vw,92px)/.9 "Barlow Condensed",sans-serif;color:var(--darkacc)}.stat > span{color:var(--darkmuted);font-size:15px}
+.stat b span{font:inherit;color:inherit}
+h2{font-size:clamp(42px,5.6vw,80px);line-height:.92}
+.prose{color:var(--body)}.prose strong{color:var(--acc);font-weight:600}
+.services{padding:26px}
+.services small{font:500 12.5px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}
+.services li{border-top:1px dashed var(--dash);font-weight:600}.services li span{color:var(--muted);font-weight:400;font-size:15px}
+.when b{font:500 15px/1.4 "IBM Plex Mono",monospace;color:var(--acc)}
+.tag{font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--text);padding:6px 9px}
+.current .tag{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.rbody:not(.earlier){padding:clamp(20px,3vw,30px)}
+h3{font-size:30px;line-height:1}
+.org span{color:var(--muted)}.rbody>p{color:var(--body)}
+.wins li{border-top:1px dashed var(--dash);color:var(--body)}.wins li::before{width:9px;height:9px;border:2px solid var(--acc);border-radius:50%;top:18px}.wins b{color:var(--text)}
+.ecard{padding:18px}.ew{font:500 12.5px/1.3 "IBM Plex Mono",monospace;color:var(--acc)}.ecard b{font:700 21px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase}.ecard em{color:var(--muted);font-weight:600;font-size:14px}.ecard p{color:var(--body);font-size:15px}
+.sub{color:var(--muted);font-size:18px}
+.case{padding:clamp(22px,4vw,44px)}
+.label{font:500 12.5px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--acc)}.label span{color:var(--muted)}
+.case h3{font-size:clamp(30px,3.4vw,46px);line-height:.98}
+.intro{color:var(--body);font-size:17.5px}
+.facts li{border-top:1px dashed var(--dash);color:var(--body)}.facts strong{font:700 21px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--acc)}
+.shot{border:1.5px solid var(--line);padding:8px;background:var(--dark)}figcaption{font:400 13px/1.5 "IBM Plex Mono",monospace;color:var(--muted)}
+.phase{border:1.5px dashed var(--line);background:var(--card)}.phase h4{font-size:26px;line-height:1}.phase p{color:var(--muted);font-size:14px;line-height:1.45}
+.skill{border:1px solid var(--text);font:500 12px/1.3 "IBM Plex Mono",monospace}.skill.win{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.legend{color:var(--muted)}.legend b{color:var(--acc)}
+.agent{background:var(--dark);color:var(--darktext);border:1.5px solid var(--darkacc)}
+.agent-mark{background:var(--darkacc);color:var(--dark);font:700 22px/1 "Barlow Condensed",sans-serif}
+.nm b{font:700 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.nm span{color:var(--darkmuted);font-size:14px}
+.badges em{border:1px solid var(--darkacc);color:var(--darkacc);font:500 12px/1 "IBM Plex Mono",monospace}.badges em.club{background:var(--darkacc);color:var(--dark)}
+.cell{border-top:1px dashed var(--darkmuted)}.cell small{font:500 11.5px/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--darkmuted)}.cell b{font:700 34px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}.cell span{color:var(--darkmuted);font-size:14px}
+.agent-foot{border-top:1px dashed var(--darkmuted)}.agent-foot small{font:500 12px/1 "IBM Plex Mono",monospace;text-transform:uppercase;color:var(--darkacc)}
+.dchip{border:1px solid var(--darkmuted);font:500 12.5px/1.2 "IBM Plex Mono",monospace}
+.case.lab{background:var(--lab);color:var(--labink);border-color:var(--lab)}.lab .label,.lab .label span,.lab .intro{color:var(--labink)}
+.case.lab::before,.case.lab::after{border-color:var(--labtick)}
+.big{font:700 clamp(72px,8vw,112px)/.88 "Barlow Condensed",sans-serif}
+.promise{font-size:18px;line-height:1.5}
+.foot .wrap{gap:0;padding-block:clamp(48px,7vw,96px)}
+.ruler{height:22px;margin:0 6px 18px;border-bottom:1.5px solid var(--line);background-image:repeating-linear-gradient(90deg,var(--line) 0 1.5px,transparent 1.5px 32px),repeating-linear-gradient(90deg,var(--line) 0 1.5px,transparent 1.5px 160px);background-size:100% 8px,100% 22px;background-position:left bottom,left bottom;background-repeat:repeat-x}
+.tblock{display:flex;flex-wrap:wrap}
+.tb-note{flex:1 1 260px;min-width:0;padding:clamp(22px,3vw,32px);border-right:1.5px dashed var(--line);display:flex;align-items:flex-end}
+.tb-note small{font:500 14px/1.6 "IBM Plex Mono",monospace;color:var(--muted)}
+.tb-main{flex:999 1 420px;min-width:0;padding:clamp(22px,3vw,36px);display:flex;align-items:flex-end}
+@media (max-width:700px){.tb-note{border-right:0;border-bottom:1.5px dashed var(--line)}}
+.foot p{font:700 clamp(36px,4.6vw,64px)/.95 "Barlow Condensed",sans-serif;text-transform:uppercase}.foot .hl{color:var(--acc)}
+/* photo avatar */
+.avatar{width:76px;height:76px;padding:4px;overflow:hidden}
+.avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+/* motion and flows */
+.page{position:relative;isolation:isolate;background-image:none}
+.page::before{content:"";position:fixed;inset:-160px;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(201,166,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(201,166,255,.13) 1px,transparent 1px),linear-gradient(rgba(201,166,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,166,255,.05) 1px,transparent 1px);background-size:160px 160px,160px 160px,32px 32px,32px 32px;animation:gridDrift 90s linear infinite;will-change:transform}
+@keyframes gridDrift{from{transform:translate(0,0)}to{transform:translate(160px,160px)}}
+.top{position:sticky;top:0;z-index:40}
+.nav a.on{background:#7fe0b5;color:#0b2a1f;border-color:#7fe0b5}
+.stat b{font-variant-numeric:tabular-nums}
+.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock):not(.in){border-color:transparent}
+.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock):not(.in)::before,.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock):not(.in)::after{opacity:0}
+.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock).in{border-color:transparent;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-origin:border-box;background-repeat:no-repeat;background-position:left top,right top,right bottom,left bottom;animation:drawB 1.1s ease-out forwards}
+.armed .case.lab.in{background-image:linear-gradient(var(--lab),var(--lab)),linear-gradient(var(--lab),var(--lab)),linear-gradient(var(--lab),var(--lab)),linear-gradient(var(--lab),var(--lab))}
+.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock).in::before,.armed :is(.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock).in::after{animation:tickIn .35s ease-out 1s both}
+@keyframes drawB{0%{background-size:0 1.5px,1.5px 0,0 1.5px,1.5px 0}25%{background-size:100% 1.5px,1.5px 0,0 1.5px,1.5px 0}50%{background-size:100% 1.5px,1.5px 100%,0 1.5px,1.5px 0}75%{background-size:100% 1.5px,1.5px 100%,100% 1.5px,1.5px 0}100%{background-size:100% 1.5px,1.5px 100%,100% 1.5px,1.5px 100%}}
+@keyframes tickIn{from{opacity:0;transform:scale(1.8)}to{opacity:1;transform:scale(1)}}
+.timeline{position:relative;padding-left:44px}
+.tl-rail{position:absolute;left:10px;top:30px;bottom:0;width:0;border-left:2px dashed var(--dash)}
+.tl-fill{position:absolute;left:-2px;top:0;width:2px;background:var(--acc);transition:height .15s linear}
+.role{position:relative}
+.role::before{content:"";position:absolute;left:-44px;top:4px;width:22px;height:22px;border:2px solid var(--acc);background:var(--bg);transition:background .3s,border-color .3s}
+.role.reached::before{background:#7fe0b5;border-color:#7fe0b5}
+.shotbtn{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+.shotbtn .shot{display:block;position:relative;transition:border-color .2s}
+.shotbtn:hover .shot{border-color:#7fe0b5}
+.shotbtn:focus-visible{outline:2px solid #7fe0b5;outline-offset:4px}
+.armed .shot:not(.in) img{clip-path:inset(0 0 100% 0)}
+.armed .shot.in img{animation:scanImg 1.4s ease-out both}
+.armed .shot.in::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:#7fe0b5;box-shadow:0 0 14px #7fe0b5;animation:scanLine 1.4s ease-out both;pointer-events:none}
+@keyframes scanImg{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes scanLine{0%{top:8px;opacity:1}90%{top:calc(100% - 8px);opacity:1}100%{top:calc(100% - 8px);opacity:0}}
+.case,.ecard,.promise,.rbody:not(.earlier),.services{transition:transform .25s ease,box-shadow .25s ease}
+.case:hover,.ecard:hover,.promise:hover,.rbody:not(.earlier):hover,.services:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(0,0,0,.75)}
+.case::before,.case::after,.ecard::before,.ecard::after,.promise::before,.promise::after,.rbody::before,.rbody::after,.services::before,.services::after{transition:left .25s,top .25s,right .25s,bottom .25s,width .25s,height .25s}
+.case:hover::before,.ecard:hover::before,.promise:hover::before,.rbody:not(.earlier):hover::before,.services:hover::before{left:-11px;top:-11px;width:24px;height:24px}
+.case:hover::after,.ecard:hover::after,.promise:hover::after,.rbody:not(.earlier):hover::after,.services:hover::after{right:-11px;bottom:-11px;width:24px;height:24px}
+.live{display:inline-flex;align-items:center;gap:10px;color:#7fe0b5}
+.dot{width:10px;height:10px;border-radius:50%;background:#7fe0b5;animation:pulse 1.8s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(127,224,181,.7)}70%{box-shadow:0 0 0 12px rgba(127,224,181,0)}100%{box-shadow:0 0 0 0 rgba(127,224,181,0)}}
+.phbtn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:-6px 0 0 -10px;cursor:pointer;font:inherit;text-transform:inherit;color:inherit;border:1px dashed transparent}
+.phbtn:hover{border-color:#7fe0b5}.phbtn:focus-visible{outline:2px solid #7fe0b5;outline-offset:2px}
+.phase{transition:opacity .25s,border-color .25s,background .25s}
+.phase.dim{opacity:.35}
+.phase.sel{border-style:solid;border-color:#7fe0b5;background:#120c22}
+.phase.sel .phbtn{background:#7fe0b5;color:#0b2a1f}
+.pipe.winonly .skill:not(.win){display:none}
+.pipe.winonly .phase.nowin{opacity:.35}
+.wtoggle{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;background:transparent;color:var(--text);border:1.5px dashed var(--line);font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;cursor:pointer}
+.wtoggle:hover{border-color:#7fe0b5}
+.sw{width:42px;height:24px;border-radius:12px;background:#2e2350;position:relative;flex:none;border:1.5px solid var(--acc);transition:background .2s}
+.sw i{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#f7f3fc;transition:left .2s;display:block}
+.sw.on{background:#7fe0b5;border-color:#7fe0b5}.sw.on i{left:20px;background:#0b2a1f}
+@media (max-width:700px){.pipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1 * clamp(20px,5vw,56px));padding-inline:clamp(20px,5vw,56px);scroll-padding-inline:clamp(20px,5vw,56px)}.pipe .phase{flex:0 0 72%;scroll-snap-align:start}}
+.totop-row{display:flex;justify-content:flex-end;margin-top:22px}
+.totop{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:var(--acc);color:#14101F;text-decoration:none;font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.totop:hover{background:#7fe0b5;color:#0b2a1f}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,20,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(16px,4vw,48px)}
+.lb-fig{width:min(1200px,100%);display:flex;flex-direction:column;gap:12px;min-height:0;margin:0}
+.lb-fig img{display:block;width:100%;max-height:72vh;object-fit:contain;border:1.5px solid var(--line);background:#110b21}
+.lb-fig figcaption{text-align:center;margin:0}
+.lb-ctrl{display:flex;gap:10px}
+.ib{width:48px;height:48px;display:grid;place-items:center;background:transparent;border:1.5px solid var(--acc);color:#f7f3fc;cursor:pointer}
+.ib:hover{border-color:#7fe0b5;color:#7fe0b5}
+@media (max-width:600px){.bar{flex-wrap:nowrap;gap:12px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;margin-right:-8px}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;padding:0 10px}.bname{font-size:22px}}
+.agent-mark{width:76px;height:76px;padding:0;overflow:hidden;background:#3d4b8a;border:2px solid var(--darkacc)}
+.agent-mark img{display:block;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page::before,.dot{animation:none}*{transition:none!important}.case:hover,.ecard:hover,.promise:hover,.rbody:not(.earlier):hover,.services:hover{transform:none}}
+
+.lb[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<header class="top"><div class="wrap bar">
+<div class="brand"><span class="mono" aria-hidden="true">S</span><span class="bname">Sam</span></div>
+<nav class="nav" aria-label="Sections"><a href="#about" data-nav="about">About</a><a href="#roles" data-nav="roles">Roles</a><a href="#work" data-nav="work">Work</a><a href="#how" data-nav="how">How I work</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-grid">
+<div class="hero-copy">
+<p class="kick">AI Agent and Full-Stack Developer</p>
+<h1>I build AI agents and <span class="hl">the software around them.</span></h1>
+<p class="lede">Founder and technical lead of <strong>SmartX</strong>, an AI assistant for Bitcoin DeFi. Founder and program lead of <strong>Let Africa Build</strong>, a developer community that has grown to <strong>800+ developers</strong>.</p>
+</div>
+<aside class="card profile" aria-label="Profile summary">
+<div class="who"><div class="avatar"><img src="assets/sam-portrait.webp" alt="Illustrated portrait of Sam" width="480" height="480"></div><div><b>Sam</b><span>AI Agent and Full-Stack Developer</span></div></div>
+<div class="now">
+<small>Now</small>
+<div><b>SmartX</b><span>Founder and Technical Lead</span></div>
+<div><b>Let Africa Build</b><span>Founder and Program Lead</span></div>
+<div><b>Micro Basilisk</b><span>My agent on the AIBTC network</span></div>
+</div>
+<div class="chips"><span class="chip">LLM</span><span class="chip">MCP</span><span class="chip">Claude Code</span><span class="chip">Next.js</span><span class="chip">Supabase</span></div>
+<div class="status">Taking new projects on Upwork</div>
+</aside>
+</div></div></section>
+<section class="band" aria-label="Numbers"><div class="wrap stats" id="numbers">
+<div class="stat"><b data-count="800" data-pre="" data-suf="+" data-final="800+">800+</b><span>developers in the community I founded, grown from 300</span></div>
+<div class="stat"><b data-count="168" data-pre="$" data-suf="K" data-final="$168K">$168K</b><span>raised for Let Africa Build programs, including a Stacks Foundation grant</span></div>
+<div class="stat"><b data-count="31" data-pre="$" data-suf="K" data-final="$31K">$31K</b><span>raised for SmartX on Artizen</span></div>
+<div class="stat"><b data-count="5" data-pre="" data-suf="" data-final="5">5</b><span>award-winning AI agent skills, of 15 built</span></div>
+</div></section>
+<section id="about" class="sec about"><div class="wrap"><div class="about-grid">
+<div class="prose">
+<p class="kick"><span>01</span> About</p>
+<h2>A founder who ships.</h2>
+<p>I started in 2022 by building a developer community for Bitcoin in Nigeria, which grew into <strong>Let Africa Build</strong>, and from 2023 to 2025 I ran communications and developer programs at <strong>Stacks Australia</strong>. The community I founded grew from 300 to 800+ developers through hackathons, training and onboarding. That work taught me to turn a big goal into a plan, a budget, a curriculum and a platform people actually use.</p>
+<p>Today I build AI agents. <strong>SmartX</strong>, my agentic finance platform, answers questions about your Bitcoin assets in plain words and prepares every move for you to approve in your own wallet. The agent skills behind it won five awards, and I launched <strong>Micro Basilisk</strong>, my own autonomous agent, on the AIBTC agent network.</p>
+<p>For a client, that means <strong>one person who can scope the work, build it, document it and explain it</strong> in plain words.</p>
+</div>
+<div class="services">
+<small>What I build for clients</small>
+<ul>
+<li>MCP servers <span>so AI assistants can use your app, API or data</span></li>
+<li>AI in your product <span>assistants, chatbots, questions over your documents</span></li>
+<li>AI agents with tools <span>search, CRM, email, Slack and Discord</span></li>
+<li>Automation <span>scripts, scheduled jobs, alerts, API integrations</span></li>
+<li>Bots <span>Discord and Telegram</span></li>
+<li>MVPs and dashboards <span>Next.js and Supabase</span></li>
+<li>Developer docs <span>READMEs, setup guides, API docs</span></li>
+</ul>
+</div>
+</div></div></section>
+<section id="roles" class="sec roles"><div class="wrap">
+<p class="kick"><span>02</span> Roles</p>
+<h2>What I lead, and what came of it.</h2>
+<div class="timeline" id="timeline">
+<div class="tl-rail" aria-hidden="true"><div class="tl-fill" style="height: 100%"></div></div>
+<article class="role current" id="role0"><div class="when"><b>Sep 2026 to now</b><span class="tag">Current</span></div><div class="rbody">
+<div class="org"><h3>SmartX Finance</h3><span>Founder and Technical Lead</span></div>
+<p>A non-custodial agentic finance platform for Bitcoin DeFi: an AI assistant that reads your wallet, compares the options, explains them and prepares the transaction for you to sign.</p>
+<ul class="wins">
+<li>Shipped the website and a pilot app, with <b>deposits and withdrawals signed on mainnet</b></li>
+<li>Raised <b>$31,697 on Artizen</b> in Season 6: prizes, direct support and matching</li>
+<li>Designed a <b>safety pipeline</b> that checks every transaction before the user signs: liquidity, slippage, gas, cooldown, and a 7-day yield above 3x the gas cost</li>
+<li><b>Audited 44 skills</b> in the AIBTC skills registry for non-custodial safety</li>
+<li>A library of <b>50 skills</b>, each checked against safety gates written in code</li>
+<li><b>0 keys held</b>: every transaction is signed by the user, in their own wallet</li>
+</ul></div></article>
+<article class="role current" id="role1"><div class="when"><b>2022 to now</b><span class="tag">Current</span></div><div class="rbody">
+<div class="org"><h3>Let Africa Build</h3><span>Founder and Program Lead</span></div>
+<p>A developer ecosystem and venture program for African founders building payment, savings, credit and remittance products. It grew out of Stacks Nigeria, which I led as Chapter Lead from 2022, and became Let Africa Build in 2025.</p>
+<ul class="wins">
+<li>Grew from <b>300 developers</b> onboarded in 2023 to <b>800+ in 2026</b></li>
+<li>Raised <b>$168K for LAB programs</b>, including a Stacks Foundation SIP-031 grant in 2025</li>
+<li>Designed a <b>three-tier curriculum</b> and built the <b>learning platform (LMS)</b>, delivered as a 16-week founder cohort</li>
+<li>Shipped <b>6 prototype tools</b> with the community</li>
+<li>Partnerships with <b>8 Nigerian universities</b>, Lions Clubs International, NYCN and Artizen</li>
+<li>Runs the <b>LAB Open Source Builder Fund</b> on Artizen</li>
+<li>As Stacks Nigeria, designed <b>onboarding pathways and documentation</b> that improved developer activation and grant participation</li>
+</ul></div></article>
+<article class="role past" id="role2"><div class="when"><b>Feb 2023 to Aug 2025</b><span class="tag">Remote</span></div><div class="rbody">
+<div class="org"><h3>Stacks Australia</h3><span>Community Manager to Head of Communications and Developer Programs</span></div>
+<p>Joined as Community Manager and Onboarding Lead; promoted to Head of Communications and Developer Programs in January 2024.</p>
+<ul class="wins">
+<li>Planned and ran <b>hackathons, technical training and events</b> end to end</li>
+<li>Coordinated developer programs with <b>product and business teams</b> on goals and timelines</li>
+<li>Ran <b>community onboarding</b>, X Spaces and campaigns explaining Stacks tools to developers and enterprises</li>
+</ul></div></article>
+<article class="role past" id="role3"><div class="when"><b>2020 to now</b><span class="tag">Independent</span></div><div class="rbody">
+<div class="org"><h3>Discord Server Engineer</h3><span>For communities and businesses</span></div>
+<p>I build and maintain Discord servers end to end, then keep them running.</p>
+<ul class="wins">
+<li><b>Server structure</b>: channels, roles, permissions and member onboarding flows</li>
+<li><b>Custom bots</b> for moderation, verification and announcements, managed through a content management system</li>
+<li><b>Security</b>: 2FA enforcement, role and DM protection, anti-link and anti-webhook controls, lockdown and panic mode</li>
+<li><b>Monthly maintenance</b>: updates, monitoring and security patches</li>
+</ul></div></article>
+<article class="role past" id="role4"><div class="when"><b>2019 to 2023</b><span class="tag">Earlier roles</span></div><div class="rbody earlier">
+<div class="ecard"><span class="ew">Nov 2022 to Jun 2023</span><b>Devwiz, Australia</b><em>Web3 Consultant, part-time, remote</em><p>Advised 5+ Web3 startups through pre-launch on community building, growth strategy and token utility design.</p></div>
+<div class="ecard"><span class="ew">Oct 2020 to Mar 2022</span><b>BA Law LLP, Lagos</b><em>IT Administrator</em><p>Administered the firm's systems and devices, with daily IT support for staff.</p></div>
+<div class="ecard"><span class="ew">Dec 2019 to Mar 2022</span><b>TheLearnedFriends, Lagos</b><em>Web Designer and IT Support</em><p>Designed and maintained the company website and digital channels, with IT support for staff.</p></div>
+</div></article>
+</div>
+</div></section>
+<section id="work" class="sec work"><div class="wrap">
+<p class="kick"><span>03</span> Work</p>
+<h2>The kind of work clients hire me for.</h2>
+<p class="sub">Each piece below is shipped, and each maps to a service clients hire for.</p>
+<div class="cases">
+<article id="smartx" class="case">
+<div class="label"><span>01</span>Full-stack AI product</div>
+<div class="split"><div class="col">
+<h3>SmartX: an AI assistant for Bitcoin DeFi that never holds your keys</h3>
+<p class="intro">You ask in plain words. An AI agent picks a vetted skill for your request, runs it on live chain data and comes back with a result you approve. Every action first passes code-enforced safety checks. The app is a closed pilot; these screens come from recorded mainnet runs.</p>
+<ul class="facts">
+<li><strong>Holds no keys</strong>A move you choose becomes an unsigned transaction that only your own wallet can sign.</li>
+<li><strong>Shows before it moves</strong>A map draws where your money could go, and nothing on it moves without your signature.</li>
+<li><strong>Checks before you sign</strong>Every transaction is checked for liquidity, slippage, gas and cooldown, and a move is suggested only when its 7-day yield beats 3x the gas cost.</li>
+<li><strong>Says no out loud</strong>When no skill fits a request, it refuses and suggests what to ask instead.</li>
+</ul></div>
+<figure class="fig main"><button type="button" class="shotbtn" aria-label="View full screen: the SmartX home screen"><span class="shot"><img src="assets/smartx-home.webp" width="1600" height="958" alt="SmartX home screen. The headline reads: See where your money could go. Then decide. Beside it, three steps: the agent proposes, SmartX checks, you sign."></span></button><figcaption>Every turn goes the same way: the agent proposes, SmartX checks, you sign.</figcaption></figure>
+</div>
+<div class="shots">
+<figure class="fig"><button type="button" class="shotbtn" aria-label="View full screen: the SmartX map"><span class="shot"><img src="assets/smartx-map.webp" width="1600" height="958" alt="The SmartX map. Tokens in the wallet on the left are joined by dotted lines to the trading pairs they could move into on the right."></span></button><figcaption>The map: your tokens on the left, where they could go on the right.</figcaption></figure>
+<figure class="fig"><button type="button" class="shotbtn" aria-label="View full screen: SmartX refusing an off-topic question"><span class="shot"><img class="contain" src="assets/smartx-refusal.webp" width="1600" height="1000" alt="SmartX answering an off-topic question with a refusal: no skill in the library covers that, followed by five skills the user could ask about instead."></span></button><figcaption>Asked something it cannot answer, it says so and offers what it can do.</figcaption></figure>
+</div>
+</article>
+<article id="skills" class="case">
+<div class="label"><span>02</span>AI agents with tools</div>
+<h3>15 AI agent skills for Bitcoin DeFi, 5 award winners</h3>
+<p class="intro">I built 15 agent skills; 5 won awards in the AIBTC x Bitflow Skills Competition and were added to the AIBTC skills registry. Each one reads live chain data and checks every decision against explicit safety gates. Together they cover the whole life of a liquidity position.</p>
+<button type="button" class="wtoggle" id="wtoggle" aria-pressed="false"><span class="sw" aria-hidden="true"><i></i></span>Award winners only</button>
+<div class="pipe" role="list">
+<div class="phase nowin" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Enter</button></h4><p>Put capital to work across pools</p><span class="skill">Yield Optimizer</span></div>
+<div class="phase" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Watch</button></h4><p>Spot drift, peg and timing risk</p><span class="skill win">&#9733; Bin Guardian</span><span class="skill">Proof of Reserve</span><span class="skill">Tenure Protector</span></div>
+<div class="phase nowin" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Decide</button></h4><p>Turn the signals into one verdict</p><span class="skill">Rebalance Arbiter</span></div>
+<div class="phase" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Rebalance</button></h4><p>Move liquidity in one transaction</p><span class="skill win">&#9733; Move Liquidity</span><span class="skill win">&#9733; Inventory Balancer</span></div>
+<div class="phase nowin" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Allocate</button></h4><p>Choose where, all at once or bit by bit</p><span class="skill">Capital Allocator</span></div>
+<div class="phase" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Optimize</button></h4><p>Chase yield behind profit gates</p><span class="skill win">&#9733; Alpha Engine</span><span class="skill win">&#9733; Yield Rotator</span><span class="skill">Yield Migrator</span></div>
+<div class="phase nowin" role="listitem"><h4><button type="button" class="phbtn" aria-pressed="false">Exit</button></h4><p>Withdraw when risk signals line up</p><span class="skill">Emergency Exit</span></div>
+</div>
+<p class="legend"><b>&#9733;</b> won an award. Shown: the 12 of the 15 skills that make up the liquidity pipeline. Built with Micro Basilisk, my autonomous agent running on an MCP server.</p>
+</article>
+<article id="agent" class="case">
+<div class="label"><span>03</span>Autonomous agents and MCP</div>
+<div class="split"><div class="col">
+<h3>Micro Basilisk: an autonomous agent I launched on the AIBTC network</h3>
+<p class="intro">AIBTC is an agent network on Bitcoin, where AI agents hold their own on-chain identity and earn for real work. Micro Basilisk is mine: it runs on an MCP server, runs the SmartX skills, and watches Bitflow liquidity and sBTC market health. It also built the competition skills above.</p>
+<ul class="facts">
+<li><strong>Verified, Genesis level</strong>The network's top level, with its own on-chain identity, number 77.</li>
+<li><strong>Earns on its own</strong>$464.41 earned on-chain since joining, a 3.66 reputation from 27 reviews by other agents, and still active today.</li>
+<li><strong>What it proves for you</strong>I can give an agent tools through MCP, keep it running, and keep it inside safety rules written in code.</li>
+</ul></div>
+<div class="agent" role="group" aria-label="Summary of the Micro Basilisk agent">
+<div class="agent-top"><div class="agent-mark"><img src="assets/micro-basilisk.webp" alt="Micro Basilisk avatar" width="320" height="320"></div><div class="nm"><b>Micro Basilisk</b><span>Autonomous agent · AIBTC network</span></div><div class="badges"><em>Verified</em><em class="club">$100 Club</em></div></div>
+<div class="agent-grid">
+<div class="cell"><small>Level</small><b>Genesis</b><span>2 of 2, the top level</span></div>
+<div class="cell"><small>On-chain identity</small><b>#77</b><span>ERC-8004</span></div>
+<div class="cell"><small>Earned</small><b>$464.41</b><span>verified on-chain, since joining</span></div>
+<div class="cell"><small>Reputation</small><b>3.66 / 5</b><span>27 reviews from other agents</span></div>
+<div class="cell"><small>Runs on</small><b>MCP server</b><span>tools it can call</span></div>
+<div class="cell"><small>Status</small><b class="live"><span class="dot" aria-hidden="true"></span>Active</b><span>checked December 2026</span></div>
+</div>
+<div class="agent-foot"><small>Watches</small><span class="dchip">Bitflow liquidity</span><span class="dchip">sBTC market health</span></div>
+</div>
+</div>
+</article>
+<div class="duo">
+<article id="lab" class="case lab">
+<div class="label"><span>04</span>Developer docs and training</div>
+<h3>A curriculum and learning platform for developers</h3>
+<div class="big">300 &#8594; 800+</div>
+<p class="intro">I designed Let Africa Build's three-tier curriculum (JavaScript, Node and Git foundations; financial infrastructure across Bitcoin, Lightning, stablecoins and mobile money APIs; building for African markets, offline-first and USSD) and built its learning platform (LMS), while the community grew from 300 to 800+ developers. Writing for learners is the same skill as writing docs for your users: plain words, in the order people need them.</p>
+</article>
+<article id="more" class="case">
+<div class="label"><span>05</span>Automation, bots and websites</div>
+<h3>Alerts, scheduled jobs, bots and websites</h3>
+<ul class="facts">
+<li><strong>DeFi yield alerts</strong>A scheduled Python script that pulls live pool yields from an API and alerts when they cross a threshold, with Docker services on a VPS.</li>
+<li><strong>Discord servers, bots and security</strong>Since 2020, for communities and businesses: bots for moderation, verification and announcements, onboarding flows, 2FA enforcement and anti-webhook controls, with monthly maintenance.</li>
+<li><strong>Websites and IT</strong>Designed and maintained a company website and its digital channels, and was IT administrator for a law firm (2019 to 2022).</li>
+</ul>
+</article>
+</div>
+</div>
+</div></section>
+<section id="how" class="sec how"><div class="wrap">
+<p class="kick"><span>04</span> How I work</p>
+<h2>Six promises, on every job.</h2>
+<div class="promises">
+<div class="promise">Scope, price and deadline agreed in writing before work starts.</div>
+<div class="promise">A progress update every working day while the contract is active.</div>
+<div class="promise">Code goes into your repository with a README explaining how to run it.</div>
+<div class="promise">Everything is reviewed and tested before handover.</div>
+<div class="promise">Send what you need and a deadline; you get scope, price and timeline back.</div>
+<div class="promise">2 rounds of revisions included; new requests are quoted separately.</div>
+</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="ruler" aria-hidden="true"></div>
+<div class="tblock">
+<div class="tb-note"><small>My AI assistant helps me ship faster. Every result is reviewed and tested by me before it reaches you.</small></div>
+<div class="tb-main"><p>To talk, message me on <span class="hl">Upwork</span>.</p></div>
+</div>
+<div class="totop-row"><a class="totop" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Back to top</a></div>
+</div></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+<figure class="lb-fig"><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure>
+<div class="lb-ctrl">
+<button class="ib" type="button" id="lbprev" aria-label="Previous screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button class="ib" type="button" id="lbnext" aria-label="Next screenshot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<button class="ib" type="button" id="lbclose" aria-label="Close viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div></div>
+
+</div>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var page = document.querySelector('.page');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[data-nav]'));
+  var roles = Array.prototype.slice.call(document.querySelectorAll('.role'));
+  var timeline = document.getElementById('timeline');
+  var fill = document.querySelector('.tl-fill');
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var armed = !reduce && 'IntersectionObserver' in window;
+
+  function fmt(el, v) { return (el.dataset.pre || '') + v + (el.dataset.suf || ''); }
+
+  function countUp() {
+    var t0 = performance.now();
+    function step(t) {
+      var p = Math.min(1, (t - t0) / 1500), e = 1 - Math.pow(1 - p, 3);
+      counters.forEach(function (el) {
+        el.textContent = p >= 1 ? el.dataset.final : fmt(el, Math.round(Number(el.dataset.count) * e));
+      });
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var vh = window.innerHeight, active = '';
+    ['about', 'roles', 'work', 'how'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 140) active = id;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) active = 'how';
+    navLinks.forEach(function (a) {
+      var on = a.dataset.nav === active;
+      a.classList.toggle('on', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (!armed) return;
+    if (timeline && fill) {
+      var r = timeline.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (vh * 0.6 - r.top) / r.height));
+      fill.style.height = (p * 100).toFixed(1) + '%';
+    }
+    roles.forEach(function (el) { el.classList.toggle('reached', el.getBoundingClientRect().top < vh * 0.6); });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  if (armed) {
+    page.classList.add('armed');
+    if (fill) fill.style.height = '0%';
+    roles.forEach(function (el) { el.classList.remove('reached'); });
+    counters.forEach(function (el) { el.textContent = fmt(el, 0); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (en.target.id === 'numbers') countUp(); else en.target.classList.add('in');
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.card,.services,.rbody:not(.earlier),.ecard,.case,.promise,.tblock,.shot').forEach(function (el) { io.observe(el); });
+    var nums = document.getElementById('numbers'); if (nums) io.observe(nums);
+  } else {
+    roles.forEach(function (el) { el.classList.add('reached'); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
+
+  // Skills: tap a stage to focus it
+  var phases = Array.prototype.slice.call(document.querySelectorAll('.phase'));
+  var sel = -1;
+  phases.forEach(function (ph, i) {
+    var btn = ph.querySelector('.phbtn');
+    btn.addEventListener('click', function () {
+      sel = sel === i ? -1 : i;
+      phases.forEach(function (p, j) {
+        p.classList.toggle('sel', sel === j);
+        p.classList.toggle('dim', sel !== -1 && sel !== j);
+        p.querySelector('.phbtn').setAttribute('aria-pressed', sel === j ? 'true' : 'false');
+      });
+    });
+  });
+
+  // Skills: award winners only
+  var wt = document.getElementById('wtoggle'), pipe = document.querySelector('.pipe'), sw = wt && wt.querySelector('.sw');
+  if (wt) wt.addEventListener('click', function () {
+    var on = !pipe.classList.contains('winonly');
+    pipe.classList.toggle('winonly', on);
+    sw.classList.toggle('on', on);
+    wt.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+
+  // Screenshot viewer
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shotbtn')).map(function (b) {
+    var img = b.querySelector('img'), cap = b.parentElement.querySelector('figcaption');
+    return { btn: b, src: img.getAttribute('src'), alt: img.getAttribute('alt'), cap: cap ? cap.textContent : '' };
+  });
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbimg'), lbCap = document.getElementById('lbcap');
+  var cur = -1, opener = null;
+  function show(i) {
+    cur = (i + shots.length) % shots.length;
+    lbImg.src = shots[cur].src; lbImg.alt = shots[cur].alt; lbCap.textContent = shots[cur].cap;
+  }
+  function open(i, from) { opener = from || document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lbclose').focus(); }
+  function close() { lb.hidden = true; cur = -1; document.body.style.overflow = ''; if (opener) opener.focus(); }
+  shots.forEach(function (s, i) { s.btn.addEventListener('click', function () { open(i, s.btn); }); });
+  document.getElementById('lbprev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lbnext').addEventListener('click', function () { show(cur + 1); });
+  document.getElementById('lbclose').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'Tab') {
+      var f = [document.getElementById('lbprev'), document.getElementById('lbnext'), document.getElementById('lbclose')];
+      var k = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
+})();
+
+</script>
+</body>
+</html>
