@@ -217,6 +217,12 @@ h3{font-size:30px;line-height:1}
 @media (max-width:700px){.pipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1 * clamp(20px,5vw,56px));padding-inline:clamp(20px,5vw,56px);scroll-padding-inline:clamp(20px,5vw,56px)}.pipe .phase{flex:0 0 72%;scroll-snap-align:start}}
 .totop-row{display:flex;justify-content:flex-end;margin-top:22px}
 .totop{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;background:var(--acc);color:#14101F;text-decoration:none;font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.bar-r{display:flex;align-items:center;gap:10px;min-width:0}
+.hire{position:relative;display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 16px;background:var(--acc);color:#14101F;border:1.5px solid var(--acc);text-decoration:none;white-space:nowrap;font:500 13px/1 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.hire:hover{background:#7fe0b5;border-color:#7fe0b5;color:#0b2a1f}
+.hire:focus-visible,.uplink:focus-visible{outline:2px solid #7fe0b5;outline-offset:3px}
+.uplink{color:var(--acc);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+.uplink:hover{color:#7fe0b5}
 .totop:hover{background:#7fe0b5;color:#0b2a1f}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,6,20,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:clamp(16px,4vw,48px)}
 .lb-fig{width:min(1200px,100%);display:flex;flex-direction:column;gap:12px;min-height:0;margin:0}
@@ -225,7 +231,9 @@ h3{font-size:30px;line-height:1}
 .lb-ctrl{display:flex;gap:10px}
 .ib{width:48px;height:48px;display:grid;place-items:center;background:transparent;border:1.5px solid var(--acc);color:#f7f3fc;cursor:pointer}
 .ib:hover{border-color:#7fe0b5;color:#7fe0b5}
-@media (max-width:600px){.bar{flex-wrap:nowrap;gap:12px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;margin-right:-8px}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;padding:0 10px}.bname{font-size:22px}}
+@media (max-width:820px){.bar{flex-wrap:nowrap;gap:12px}.bar-r{gap:6px}.nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;min-width:0}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;padding:0 10px}}
+@media (max-width:600px){.hire{padding:0 12px}.hire-x{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.bname{font-size:22px}}
+@media (max-width:480px){.hire{padding:0 10px}.hire svg{display:none}}
 .agent-mark{width:76px;height:76px;padding:0;overflow:hidden;background:#3d4b8a;border:2px solid var(--darkacc)}
 .agent-mark img{display:block;width:100%;height:100%;object-fit:cover}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page::before,.dot{animation:none}*{transition:none!important}.case:hover,.ecard:hover,.promise:hover,.rbody:not(.earlier):hover,.services:hover{transform:none}}
@@ -237,7 +245,10 @@ h3{font-size:30px;line-height:1}
 <div class="page" id="top">
 <header class="top"><div class="wrap bar">
 <div class="brand"><span class="mono" aria-hidden="true">S</span><span class="bname">Sam</span></div>
+<div class="bar-r">
 <nav class="nav" aria-label="Sections"><a href="#about" data-nav="about">About</a><a href="#roles" data-nav="roles">Roles</a><a href="#work" data-nav="work">Work</a><a href="#how" data-nav="how">How I work</a></nav>
+<a class="hire" href="https://www.upwork.com/freelancers/theliberalthumb">Hire me<span class="hire-x"> on Upwork</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap"><div class="hero-grid">
@@ -436,7 +447,7 @@ h3{font-size:30px;line-height:1}
 <div class="ruler" aria-hidden="true"></div>
 <div class="tblock">
 <div class="tb-note"><small>My AI assistant helps me ship faster. Every result is reviewed and tested by me before it reaches you.</small></div>
-<div class="tb-main"><p>To talk, message me on <span class="hl">Upwork</span>.</p></div>
+<div class="tb-main"><p>To talk, message me on <a class="hl uplink" href="https://www.upwork.com/freelancers/theliberalthumb">Upwork</a>.</p></div>
 </div>
 <div class="totop-row"><a class="totop" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>Back to top</a></div>
 </div></footer>
@@ -474,7 +485,7 @@ h3{font-size:30px;line-height:1}
     requestAnimationFrame(step);
   }
 
-  var ticking = false;
+  var ticking = false, lastActive = null;
   function update() {
     ticking = false;
     var vh = window.innerHeight, active = '';
@@ -488,6 +499,13 @@ h3{font-size:30px;line-height:1}
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    if (active !== lastActive) {
+      lastActive = active;
+      var navEl = document.querySelector('.nav'), cur = navEl && navEl.querySelector('a.on');
+      if (cur && navEl.scrollWidth > navEl.clientWidth) {
+        navEl.scrollLeft += cur.getBoundingClientRect().left - navEl.getBoundingClientRect().left - 8;
+      }
+    }
     if (!armed) return;
     if (timeline && fill) {
       var r = timeline.getBoundingClientRect();
